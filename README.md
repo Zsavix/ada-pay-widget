@@ -123,6 +123,10 @@ Not yet verified on Preprod: that the chain accepts a transaction built by the w
 
 Before production use you also need HTTPS behind a reverse proxy, rate limiting at the proxy, database backups, alerting on failed webhooks, and your own review of accounting, VAT and rate-provider terms.
 
+## Widget attributes
+
+`product-id` (required), `api-base`, `theme="dark"` and `button-label` (text on the CIP-30 wallet button). The widget emits `adapay:<status>` events such as `adapay:paid`; use them for UI only and deliver goods from the webhook. The static demo page has a copy-paste embed builder.
+
 ## Static demo
 
 `docs/` is served by GitHub Pages (branch `main`, folder `/docs`). It mocks the API in the browser. After changing the widget, run `npm run build:docs` and commit `docs/ada-pay-widget.js`.
@@ -134,3 +138,7 @@ ROSÅSEN AS offers paid work on top of this project: storefront integration, esc
 ## License
 
 [MIT](LICENSE), Copyright (c) 2026 ROSÅSEN AS.
+
+## Merchant Starter Kit (Preprod Testnet)
+
+Want the packaged starter kit with HMAC-SHA256 webhook receiver, embed snippet, offline E2E suite, and Preprod-to-Mainnet guide? [Buy ADA Pay Merchant Kit v1 ($19 via Stripe)](https://buy.stripe.com/cNi6oGb7E0Ql4u9elq77O09). *Cardano Preprod (testnet) starter kit. Mainnet is not supported.*
