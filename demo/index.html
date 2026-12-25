@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSÅSEN AS — Digitale produkter (Preprod-testnett)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/demo.css">
+<script src="/ada-pay-widget.js"></script>
+<script src="/demo.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>ROSÅSEN AS — Digitale produkter <span>(Preprod-testnett)</span></h1>
+  <p>Demo av engangskjøp betalt i test-ADA. Ingen ekte penger. Simulering merkes tydelig.</p>
+  <p id="address-warning" class="warn" hidden>Mottakeradressen er en demo-adresse uten nøkkel. Ikke send tADA dit; bruk simuleringsknappen, eller sett RECIPIENT_ADDRESS.</p>
+</header>
+<main>
+  <section aria-label="Produkter" id="products"></section>
+  <section id="checkout" aria-label="Betaling" hidden></section>
+  <section id="review">
+    <h2>Manuell kontroll (selgers oversikt)</h2>
+    <p id="review-empty">Ingen saker til kontroll.</p>
+    <p id="review-result" role="status"></p>
+    <ul id="review-list"></ul>
+    <h2 id="refundable-title" hidden>Avgjorte saker med penger til refusjon</h2>
+    <ul id="refundable-list"></ul>
+    <h2>Refusjoner</h2>
+    <p id="refund-result" role="status"></p>
+    <p id="refunds-empty">Ingen refusjoner.</p>
+    <ul id="refund-list"></ul>
+    <h2>Revisjonslogg (avgjorte saker)</h2>
+    <p id="history-empty">Ingen saker er avgjort.</p>
+    <ul id="history-list"></ul>
+  </section>
+  <section id="webhooks">
+    <h2>Webhook-mottaker (lokal demo)</h2>
+    <p id="empty">Ingen webhooks mottatt ennå.</p>
+    <ul id="log" aria-live="polite"></ul>
+  </section>
+</main>
+</body>
+</html>

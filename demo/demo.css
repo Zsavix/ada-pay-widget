@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f5;color:#14212b;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:8px 0}
+h1 span{font-weight:400;color:#5b6b79}
+h2{font-size:18px;margin:0 0 6px}
+#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+article,#webhooks,#review{background:#fff;border:1px solid #d5dee6;border-radius:14px;padding:16px}
+article{display:flex;flex-direction:column;gap:8px}
+article p{margin:0;flex:1;color:#5b6b79}
+article strong{font-size:24px}
+article button{font:600 15px system-ui,sans-serif;background:#0b5cab;color:#fff;border:0;border-radius:8px;padding:10px;cursor:pointer}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#checkout{margin-top:16px}
+#webhooks,#review{margin-top:16px}
+#review-list,#history-list,#refund-list,#refundable-list{list-style:none;margin:0;padding:0}
+#review-list li,#history-list li,#refund-list li,#refundable-list li{display:flex;flex-direction:column;border-top:1px solid #e3e9ee;padding:8px 0;font-size:13px;overflow-wrap:anywhere}
+#log{list-style:none;margin:0;padding:0}
+#log li{display:flex;flex-wrap:wrap;gap:4px 12px;border-top:1px solid #e3e9ee;padding:8px 0;font-size:14px}
+#log code{overflow-wrap:anywhere;font-size:12px;color:#5b6b79;min-width:0}
+.decide{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.decide input{font:14px system-ui,sans-serif;padding:8px;border:1px solid #b9c7d3;border-radius:8px;min-width:0;flex:1 1 180px}
+.decide button{font:600 14px system-ui,sans-serif;background:#0b5cab;color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.decide button[data-action=reject]{background:#8a1c1c}
+.decide button:disabled{opacity:.45;cursor:not-allowed}
+.decide span{flex-basis:100%;color:#7a4b00}
+#refund-result,#review-result{overflow-wrap:anywhere}
+.ok{color:#14532d}.bad{color:#8a1c1c}
+.warn{background:#fff3d6;color:#7a4b00;border-radius:8px;padding:10px;font-size:14px}
+[hidden]{display:none!important}
