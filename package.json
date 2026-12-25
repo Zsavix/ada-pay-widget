@@ -45,7 +45,7 @@
     "build": "node scripts/build.mjs",
     "test:unit": "echo SIMULERT: oppdiktede transaksjoner && node --import tsx --test --test-force-exit --test-timeout=30000 test/unit/*.test.ts",
     "test:preprod": "echo EKTE: skrivebeskyttet mot Koios Preprod og kurskilder && node --import tsx --test --test-force-exit test/preprod/*.test.ts",
-    "test:e2e": "echo SIMULERT betaling i ekte Chrome && node --import tsx --test --test-concurrency=1 --test-force-exit test/e2e/*.test.ts",
+    "test:e2e": "echo SIMULERT betaling i ekte Chrome uten eksternt nett && node --import tsx --import ./test/e2e/net-guard.ts --test --test-concurrency=1 --test-force-exit test/e2e/*.test.ts",
     "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:preprod && npm run test:e2e",
     "start": "npm run build && node --import tsx demo/server.ts",
     "build:docs": "npm run build && node scripts/build-docs.mjs"

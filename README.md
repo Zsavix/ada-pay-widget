@@ -113,9 +113,11 @@ The order ID is a random 128-bit capability. Do not log it publicly.
 | Command | Covers |
 |---|---|
 | `npm run test:unit` | Logic with invented transactions and a mock wallet |
-| `npm run test:e2e` | Chrome with an injected `window.cardano`; set `CHROME_PATH` if Chrome is elsewhere |
+| `npm run test:e2e` | Chrome with an injected `window.cardano`, without external network; set `CHROME_PATH` if Chrome is elsewhere |
 | `npm run test:preprod` | Read-only calls to Koios Preprod and the rate sources (needs network) |
 | `npm test` | Type check, build and all three |
+
+The end-to-end tests are offline. `test/e2e/offline.ts` starts the demo with a fake Koios on 127.0.0.1 and a fixed test rate, and Chrome resolves loopback names only. `test/e2e/net-guard.ts` blocks external connections from Node and fails the run on any attempt. Real Koios and rate sources are covered by `test:preprod`.
 
 Not yet verified on Preprod: that the chain accepts a transaction built by the widget, a payment or refund of our own, and any real wallet. Treat those paths as tested against mocks only.
 
