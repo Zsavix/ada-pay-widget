@@ -31,6 +31,33 @@
     <p id="log-empty" class="muted">No events yet.</p>
   </section>
 </main>
+<section id="builder" aria-labelledby="builder-title">
+  <h2 id="builder-title">Copy-paste embed builder</h2>
+  <p>Fill in your values and copy the snippet into your product page. The price is not part of the snippet: the server owns it, so a visitor cannot change it. Put the product line in your server catalogue. This project runs on Cardano <strong>Preprod</strong> only.</p>
+  <div class="builder">
+    <div class="fields">
+      <label>API base URL<input id="b-api" type="url" value="https://pay.example.com" spellcheck="false" autocomplete="off"></label>
+      <label>Product ID<input id="b-id" value="pdf-guide" spellcheck="false" autocomplete="off" maxlength="64"></label>
+      <label>Amount (NOK)<input id="b-amount" inputmode="decimal" value="99" autocomplete="off"></label>
+      <label>Product title<input id="b-title" value="PDF guide" autocomplete="off" maxlength="80"></label>
+      <label>Theme<select id="b-theme"><option value="light">light</option><option value="dark">dark</option></select></label>
+      <label>Wallet button label<input id="b-label" value="Pay with Cardano wallet" autocomplete="off" maxlength="60"></label>
+      <p id="b-error" class="warn" role="alert" hidden></p>
+    </div>
+    <div class="output">
+      <h3>HTML for your page</h3>
+      <pre><code id="b-snippet"></code></pre>
+      <p class="copy"><button type="button" id="b-copy">Copy snippet</button> <span id="b-copied" role="status"></span></p>
+      <h3>Server catalogue entry</h3>
+      <pre><code id="b-product"></code></pre>
+    </div>
+    <div class="preview">
+      <h3>Preview (simulated, fixed rate)</h3>
+      <p class="muted">The wallet button label shows in the wallet box of the widget.</p>
+      <div id="b-preview"></div>
+    </div>
+  </div>
+</section>
 <footer>
   <p>Paid setup and integration (storefront integration, escrow and receipt setup, mainnet adaptation) is offered by ROSÅSEN AS. Open an issue at <a href="https://github.com/rosaasen/ada-pay-widget/issues">github.com/rosaasen/ada-pay-widget/issues</a> or contact <a href="https://github.com/rosaasen">@rosaasen</a>.</p>
   <p class="muted">MIT license. Copyright (c) 2026 ROSÅSEN AS.</p>

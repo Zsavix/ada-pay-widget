@@ -15,3 +15,15 @@ pre { margin: 0; padding: 10px; background: #fff; border: 1px solid #d5dee6; bor
 ul { list-style: none; padding: 0; margin: 0; }
 li { background: #fff; border: 1px solid #d5dee6; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; overflow-wrap: anywhere; }
 li button { margin: 6px 6px 0 0; }
+h3 { font-size: 13px; margin: 0 0 6px; }
+#builder { margin-top: 32px; border-top: 1px solid #d5dee6; }
+.builder { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.fields label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+.fields input, .fields select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: 13px system-ui, sans-serif; border: 1px solid #b7c4cf; border-radius: 8px; background: #fff; color: inherit; }
+.output { min-width: 0; }
+.output pre { margin-bottom: 10px; }
+.copy { margin: 0 0 16px; }
+.copy span { font-size: 13px; font-weight: 600; margin-left: 6px; }
+.preview { grid-column: 1 / -1; min-width: 0; }
+button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 760px) { .builder { grid-template-columns: minmax(0, 1fr); } }

@@ -89,7 +89,7 @@
 
   async function route(path, body) {
     let m;
-    if (path === "/api/orders" && body) return createOrder(body.productId);
+    if (path === "/api/orders" && body) return { ...createOrder(body.productId), serverTime: new Date().toISOString() };
     if (path === "/api/protocol-params") throw [503, "Static demo: transaction submission is disabled"];
     if (path === "/api/receipts/verify") {
       const known = receipts.get(body.receiptId);
@@ -195,4 +195,87 @@
     byId("products").append(b);
   }
   select("pdf-guide", byId("products").children[1]);
+
+  // Copy-paste embed builder. Builds text only; nothing is sent anywhere.
+  const field = (name) => byId("b-" + name);
+  const attr = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  let previews = 0, previewTimer = 0;
+
+  function readFields() {
+    const id = field("id").value.trim(), title = field("title").value.trim(), label = field("label").value.trim();
+    const amount = field("amount").value.trim().replace(",", ".");
+    let api;
+    try { api = new URL(field("api").value.trim()); } catch { throw "API base URL must be a full URL, for example https://pay.example.com"; }
+    if (!/^https?:$/.test(api.protocol) || api.username || api.password || api.search || api.hash) throw "API base URL must be http(s) without credentials, query or fragment";
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) throw "Product ID: 1-64 letters, digits, - or _";
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(amount) || !(Number(amount) > 0)) throw "Amount must be a positive number with at most two decimals";
+    if (!title) throw "Product title is required";
+    return { id, title, label, amountNok: Number(amount), theme: field("theme").value, api: api.href.replace(/\/+$/, "") };
+  }
+
+  function snippet(v) {
+    return [
+      '<script src="' + attr(v.api) + '/ada-pay-widget.js"></scr' + 'ipt>',
+      "",
+      "<ada-pay-widget",
+      '  product-id="' + attr(v.id) + '"',
+      '  api-base="' + attr(v.api) + '"',
+      '  theme="' + v.theme + '"',
+      ...(v.label ? ['  button-label="' + attr(v.label) + '"'] : []),
+      "></ada-pay-widget>",
+      "",
+      "<script>",
+      "  // UI only. A browser event is not proof of payment: deliver from the signed order.paid webhook.",
+      '  document.addEventListener("adapay:paid", (event) => {',
+      '    console.log("Paid order", event.detail.orderId);',
+      "  });",
+      "</scr" + "ipt>",
+    ].join("\n");
+  }
+
+  function preview(v) {
+    const productId = "preview-" + ++previews;
+    PRODUCTS.push({ id: productId, name: v.title, amountNok: v.amountNok });
+    const element = document.createElement("ada-pay-widget");
+    for (const [name, value] of Object.entries({ "api-base": BASE, "poll-ms": "60000", theme: v.theme, "button-label": v.label, "wallet-warning": "Preview only: nothing is signed or sent.", "product-id": productId })) element.setAttribute(name, value);
+    field("preview").replaceChildren(element);
+  }
+
+  function update() {
+    clearTimeout(previewTimer);
+    field("copied").textContent = "";
+    let v;
+    try { v = readFields(); }
+    catch (e) {
+      field("error").textContent = String(e);
+      field("error").hidden = false;
+      field("copy").disabled = true;
+      field("snippet").textContent = field("product").textContent = "";
+      field("preview").replaceChildren();
+      return;
+    }
+    field("error").hidden = true;
+    field("copy").disabled = false;
+    field("snippet").textContent = snippet(v);
+    field("product").textContent = "{ id: " + JSON.stringify(v.id) + ", name: " + JSON.stringify(v.title) + ", amountNok: " + v.amountNok + " }";
+    previewTimer = setTimeout(() => preview(v), 300);
+  }
+
+  async function copy() {
+    const code = field("snippet");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      field("copied").textContent = "Copied";
+    } catch {
+      // Clipboard API missing or blocked (plain HTTP, permissions): select the text and try the old command.
+      getSelection().selectAllChildren(code);
+      let done = false;
+      try { done = document.execCommand("copy"); } catch { /* not allowed */ }
+      field("copied").textContent = done ? "Copied" : "Text selected. Press Ctrl+C (Cmd+C on Mac) to copy.";
+    }
+  }
+
+  for (const name of ["api", "id", "amount", "title", "theme", "label"]) field(name).addEventListener("input", update);
+  field("copy").addEventListener("click", copy);
+  update();
 })();
