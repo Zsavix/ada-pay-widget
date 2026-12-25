@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# local data
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite*
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# test output and noise
+demo-screenshots/
+screenshots-e2e/
+*.log
+.DS_Store
