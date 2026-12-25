@@ -6,9 +6,9 @@
   "description": "Cardano Preprod micropayments for digital goods: TypeScript SDK, <ada-pay-widget> custom element and Koios on-chain verification",
   "license": "MIT",
   "author": "ROSÅSEN AS",
-  "repository": "https://github.com/Zsavix/ada-pay-widget",
-  "homepage": "https://zsavix.github.io/ada-pay-widget",
-  "bugs": "https://github.com/Zsavix/ada-pay-widget/issues",
+  "repository": "https://github.com/rosaasen/ada-pay-widget",
+  "homepage": "https://rosaasen.github.io/ada-pay-widget",
+  "bugs": "https://github.com/rosaasen/ada-pay-widget/issues",
   "keywords": [
     "cardano",
     "ada",

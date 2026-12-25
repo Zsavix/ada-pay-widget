@@ -2,7 +2,7 @@
 
 One-time ADA payments for digital goods on the **Cardano Preprod testnet**: a `<ada-pay-widget>` custom element, a TypeScript server SDK and on-chain verification through Koios.
 
-[Live demo](https://zsavix.github.io/ada-pay-widget) (static, simulated, no backend)
+[Live demo](https://rosaasen.github.io/ada-pay-widget) (static, simulated, no backend)
 
 ![The widget in the static demo](docs/preview.png)
 
@@ -127,7 +127,7 @@ Before production use you also need HTTPS behind a reverse proxy, rate limiting 
 
 ## Paid setup and integration
 
-ROSÅSEN AS offers paid work on top of this project: storefront integration, escrow and receipt setup, and mainnet adaptation (not included here). Open a [GitHub issue](https://github.com/Zsavix/ada-pay-widget/issues) or contact [@Zsavix](https://github.com/Zsavix).
+ROSÅSEN AS offers paid work on top of this project: storefront integration, escrow and receipt setup, and mainnet adaptation (not included here). Open a [GitHub issue](https://github.com/rosaasen/ada-pay-widget/issues) or contact [@rosaasen](https://github.com/rosaasen).
 
 ## License
 
