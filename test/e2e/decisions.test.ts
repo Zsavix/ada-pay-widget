@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser, type Page } from "playwright-core";
-import { startDemo } from "../../demo/app.js";
+import { CHROME_ARGS, startDemo } from "./offline.js";
 
 const CHROME = process.env.CHROME_PATH ?? ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 const SHOTS = fileURLToPath(new URL("../../demo-screenshots/", import.meta.url));
@@ -18,7 +18,7 @@ before(async () => {
   assert.ok(CHROME, "fant ingen Chrome - sett CHROME_PATH");
   mkdirSync(SHOTS, { recursive: true });
   demo = await startDemo({ port: 0, blockMs: 200, now: () => Date.now() + offset, env: { DB_PATH: join(dir, "a.db"), ORDERS_PER_MINUTE: "200" } });
-  browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  browser = await chromium.launch({ executablePath: CHROME, headless: true, args: CHROME_ARGS });
 });
 after(async () => {
   await browser?.close();

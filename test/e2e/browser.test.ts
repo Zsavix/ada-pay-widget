@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { verifyReceipt } from "../../src/sdk/index.js";
-import { startDemo } from "../../demo/app.js";
+import { CHROME_ARGS, startDemo } from "./offline.js";
 
 const CHROME = process.env.CHROME_PATH ?? ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 const SHOTS = fileURLToPath(new URL("../../demo-screenshots/", import.meta.url));
@@ -28,7 +28,7 @@ before(async () => {
   await new Promise<void>((r) => shop.listen(0, "127.0.0.1", r));
   shopUrl = "http://127.0.0.1:" + (shop.address() as { port: number }).port;
   demo = await startDemo({ port: 0, blockMs: 1500, env: { DB_PATH: join(dir, "e2e.db"), ALLOWED_ORIGINS: shopUrl } });
-  browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  browser = await chromium.launch({ executablePath: CHROME, headless: true, args: CHROME_ARGS });
 });
 after(async () => {
   await browser?.close();
@@ -67,7 +67,7 @@ for (const [label, viewport, productId, nok] of [["desktop", { width: 1280, heig
     assert.equal(await widget.evaluate((e) => e.shadowRoot !== null && e.querySelector("*") === null), true);
     assert.equal(await part("nok").textContent(), nok);
     assert.match((await part("ada").textContent())!, /^= \d+\.\d{6} tADA$/);
-    assert.match((await part("source").textContent())!, /1 ADA = .+ kr · (CoinGecko|Kraken).+ · \d{1,2}\.\d{1,2}\.\d{4}/);
+    assert.match((await part("source").textContent())!, /1 ADA = .+ kr · SIMULERT testkurs · \d{1,2}\.\d{1,2}\.\d{4}/);
     assert.match((await part("address").textContent())!, /^addr_test1/);
     const first = (await part("countdown").textContent())!;
     assert.match(first, /^1[45]:\d\d$/);
@@ -76,11 +76,12 @@ for (const [label, viewport, productId, nok] of [["desktop", { width: 1280, heig
     await noOverflow(page, viewport.width);
     await page.screenshot({ path: SHOTS + label + "-1-betaling.png", fullPage: true });
 
-    // Et ekte statusoppslag mot Koios før simulering: ingen betaling.
+    // Statusoppslag gjennom KoiosVerifier mot den lokale falske Koios før simulering: ingen betaling.
     const status = await page.waitForResponse((r) => r.url().endsWith("/status"));
     const before = (await status.json()) as { status: string; verifierError?: string };
     assert.equal(before.status, "pending");
     assert.equal(before.verifierError, undefined, "Koios-oppslaget skal virke");
+    assert.ok(demo.koiosRequests.includes("/address_txs"), "oppslaget skal gå til den falske Koios");
 
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await widget.getByRole("button", { name: "Kopier Beløp (tADA)" }).click();

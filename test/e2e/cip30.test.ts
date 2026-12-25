@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser, type BrowserContext } from "playwright-core";
-import { startDemo } from "../../demo/app.js";
+import { CHROME_ARGS, startDemo } from "./offline.js";
 import { verifyReceipt } from "../../src/sdk/index.js";
 import { inspect, mockWallet } from "../wallet-mock.js";
 
@@ -20,7 +20,7 @@ before(async () => {
   assert.ok(CHROME, "fant ingen Chrome - sett CHROME_PATH");
   mkdirSync(SHOTS, { recursive: true });
   demo = await startDemo({ port: 0, blockMs: 500, env: { DB_PATH: join(dir, "c.db") } });
-  browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  browser = await chromium.launch({ executablePath: CHROME, headless: true, args: CHROME_ARGS });
 });
 after(async () => {
   await browser?.close();

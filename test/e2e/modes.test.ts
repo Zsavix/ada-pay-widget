@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { startDemo } from "../../demo/app.js";
+import { startDemo } from "./offline.js";
 import { ADDRESS, SECRET } from "../helpers.js";
 
 test("demo-modus nekter å lytte utenfor localhost", async () => {
