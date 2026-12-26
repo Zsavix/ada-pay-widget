@@ -141,4 +141,4 @@ ROSÅSEN AS offers paid work on top of this project: storefront integration, esc
 
 ## Merchant Starter Kit (Preprod Testnet)
 
-Want the packaged starter kit with HMAC-SHA256 webhook receiver, embed snippet, offline E2E suite, and Preprod-to-Mainnet guide? [Buy ADA Pay Merchant Kit v1 ($19 via Stripe)](https://buy.stripe.com/cNi6oGb7E0Ql4u9elq77O09). *Cardano Preprod (testnet) starter kit. Mainnet is not supported.*
+Want the packaged starter kit with HMAC-SHA256 webhook receiver, embed snippet, offline E2E suite, and Preprod-to-Mainnet guide? [Buy ADA Pay Merchant Kit v1 ($19 via Stripe)](https://buy.stripe.com/4gMeVd3DL0cS5uBfys1Jm0a). *Cardano Preprod (testnet) starter kit. Mainnet is not supported.*
