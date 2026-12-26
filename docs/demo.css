@@ -27,3 +27,13 @@ h3 { font-size: 13px; margin: 0 0 6px; }
 .preview { grid-column: 1 / -1; min-width: 0; }
 button:disabled { opacity: .55; cursor: default; }
 @media (max-width: 760px) { .builder { grid-template-columns: minmax(0, 1fr); } }
+#merchant-kit { margin: 16px 0 8px; padding: 16px; background: #fff; border: 1px solid #d5dee6; border-radius: 10px; }
+#merchant-kit h2 { font-size: 18px; margin: 0 0 4px; }
+#merchant-kit p { margin: 6px 0; }
+.kit-warn { margin: 10px 0 !important; padding: 8px 12px; background: #fff3d6; border-left: 4px solid #b7791f; border-radius: 6px; color: #7a4b00; }
+.kit-list { list-style: disc; padding-left: 20px; margin: 4px 0 10px; }
+.kit-list li { background: none; border: 0; border-radius: 0; padding: 2px 0; margin: 0; font-size: 14px; }
+.kit-cta { margin: 12px 0 8px !important; }
+a.kit-buy { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #0b5cab; color: #fff; font-weight: 700; text-decoration: none; }
+a.kit-buy:hover, a.kit-buy:focus-visible { background: #084a8c; }
+a.kit-buy:focus-visible { outline: 3px solid #b7791f; outline-offset: 2px; }
